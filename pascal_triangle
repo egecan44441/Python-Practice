@@ -1,0 +1,22 @@
+def pascal(N):
+    lst=[[1],[1,1]]
+    def helper(N):
+        lst1=[1]
+        for i in range(0,N):
+            if i+2!=N:
+                summ=lst[N-2][i]+lst[N-2][i+1]
+                lst1.append(summ)
+            else: break
+        lst1.append(1)
+        return lst1
+    for j in range(3,N+1):
+        lst.append(helper(j))
+    return lst
+
+def schematic(lst):
+    x=len(lst[-1])
+    for i in range(0,len(lst)):
+        lst_new=lst[i][1:]
+        stri=" ".join(str(y) for y in lst_new) 
+        print(" "*(x-i-1)+"1"+" "+stri)
+schematic(pascal(8))
